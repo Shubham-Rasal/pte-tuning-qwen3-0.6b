@@ -1,0 +1,14 @@
+{
+  "tag": "before",
+  "time": "2026-12-19T10:58:11+0530",
+  "model.safetensors": {
+    "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "bytes": 1503300328,
+    "mode": "0o444"
+  },
+  "weights.bin": {
+    "sha256": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+    "bytes": 50331648,
+    "mode": "0o444"
+  }
+}

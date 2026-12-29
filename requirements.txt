@@ -1,0 +1,6 @@
+# host (macOS / Linux) training + evaluation; versions used for the reported numbers
+torch==2.16.0
+transformers==5.27.1
+safetensors
+huggingface_hub
+numpy

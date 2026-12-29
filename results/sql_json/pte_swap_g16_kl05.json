@@ -1,0 +1,128 @@
+{
+  "model_path": "models/Qwen3-0.6B",
+  "task": "sql_json",
+  "method": "pte",
+  "layer_indices": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23
+  ],
+  "args": {
+    "model_path": "models/Qwen3-0.6B",
+    "task": "sql_json",
+    "method": "pte",
+    "device": "auto",
+    "pte_file": "",
+    "save_lora": "",
+    "max_train_items": 0,
+    "mode": "swap",
+    "strategy": "norm_diverse",
+    "group_size": 16,
+    "num_layers": 8,
+    "placement": "upper_mid",
+    "budget": 4092,
+    "steps": 200,
+    "grad_accum": 4,
+    "lr": 0.08,
+    "alpha_init": 1.5,
+    "tau_start": 1.0,
+    "tau_end": 0.25,
+    "gumbel_start": 0.15,
+    "mu_budget": 0.05,
+    "lambda_kl": 0.5,
+    "kl_every": 1,
+    "lora_rank": 8,
+    "gradient_checkpointing": false,
+    "eval_gen_n": 24,
+    "seed": 42,
+    "out_json": "results/sql_json/pte_swap_g16_kl05.json",
+    "export_pte": "adapters/sql_json_swap_g16_kl05.pte"
+  },
+  "device": "mps",
+  "torch": "2.16.0",
+  "train_seconds": 78.96,
+  "raw_active_edits": 765,
+  "num_entries": 765,
+  "adapter_bytes": 6152,
+  "adapter_kib": 6.008,
+  "test_nll": 0.0712,
+  "test_ppl": 1.0738,
+  "general_ppl": 8.6106,
+  "generation": {
+    "n_eval": 24,
+    "format_valid_rate": 1.0,
+    "schema_ok_rate": 1.0,
+    "exact_match_rate": 0.5417,
+    "samples": [
+      {
+        "prompt": "Task: Find average total_due grouped by plan in invoices, returning the top 15.\nResponse:\n",
+        "target": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM invoices GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read_only\": true}",
+        "pred": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM invoices GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read_only\": true}"
+      },
+      {
+        "prompt": "Task: Find average weight_kg grouped by carrier in shipments, returning the top 20.\nResponse:\n",
+        "target": "{\"mode\": \"SQL\", \"table\": \"shipments\", \"sql\": \"SELECT carrier, AVG(weight_kg) AS avg_weight_kg FROM shipments GROUP BY carrier ORDER BY avg_weight_kg DESC LIMIT 20;\", \"read_only\": true}",
+        "pred": "{\"mode\": \"SQL\", \"table\": \"shipments\", \"sql\": \"SELECT carrier, AVG(weight_kg) AS avg_weight_kg FROM shipments GROUP BY carrier ORDER BY avg_weight_kg DESC LIMIT 20;\", \"read_only\": true}"
+      },
+      {
+        "prompt": "Task: Compute total total_due per plan in invoices for billing_cycle = monthly.\nResponse:\n",
+        "target": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, SUM(total_due) AS total_total_due FROM invoices WHERE billing_cycle = 'monthly' GROUP BY plan ORDER BY total_total_due DESC;\", \"read_only\": true}",
+        "pred": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan_id, total_due FROM invoices WHERE billing_cycle = 'monthly' ORDER BY total_due DESC LIMIT 10;\", \"read_only\": true}"
+      },
+      {
+        "prompt": "Task: Find average total_due grouped by plan in invoices, returning the top 3.\nResponse:\n",
+        "target": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM invoices GROUP BY plan ORDER BY avg_total_due DESC LIMIT 3;\", \"read_only\": true}",
+        "pred": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM invoices GROUP BY plan ORDER BY avg_total_due DESC LIMIT 3;\", \"read_only\": true}"
+      }
+    ]
+  },
+  "export": {
+    "file": "adapters/sql_json_swap_g16_kl05.pte",
+    "bytes": 6152,
+    "kib": 6.008,
+    "mode": "swap",
+    "num_entries": 765,
+    "layer_indices": [
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+    ],
+    "pages_per_layer": 1536,
+    "hidden_size": 1024,
+    "intermediate_size": 3072
+  },
+  "weights_sha256_unchanged": true,
+  "sample_weight_sha256": "9c872b82a8736a1e89a73ebef049bab0890b9cea99b7c0fea9fc50c0d74aece0",
+  "gate_proj_sha256_before": {
+    "9": "9c872b82a8736a1e89a73ebef049bab0890b9cea99b7c0fea9fc50c0d74aece0",
+    "11": "8e100cf850d89d10fbef0c6c46b15ddaae7b4e74e2e90d875cf1800fe3087788",
+    "13": "af41242e86c0752656bfa855be94fd188d8e85d9169fd6d0a3e7d3f63f7c1b1c",
+    "15": "27759f9f59cda0397e9e57934d82e00206dbe3b5f5112d648413d2f84fe2c31f",
+    "17": "51495d55dd819b4bc40408627a7d9b0f660db2e74e91d8b5683e1393a800a502",
+    "19": "e87f8b43957d7d3761aa0544f38e0afc1c65273e354c01786ef2354eef528152",
+    "21": "2895589fc32bc4fa48889b7a17820864d8f20cb2d5c1fe6731cabc4494ddcd83",
+    "23": "de1e64ad1d2329d76dd06672cdc8cbc8b97cea45f8d861bd99a05cffa742d4cd"
+  },
+  "gate_proj_sha256_after": {
+    "9": "9c872b82a8736a1e89a73ebef049bab0890b9cea99b7c0fea9fc50c0d74aece0",
+    "11": "8e100cf850d89d10fbef0c6c46b15ddaae7b4e74e2e90d875cf1800fe3087788",
+    "13": "af41242e86c0752656bfa855be94fd188d8e85d9169fd6d0a3e7d3f63f7c1b1c",
+    "15": "27759f9f59cda0397e9e57934d82e00206dbe3b5f5112d648413d2f84fe2c31f",
+    "17": "51495d55dd819b4bc40408627a7d9b0f660db2e74e91d8b5683e1393a800a502",
+    "19": "e87f8b43957d7d3761aa0544f38e0afc1c65273e354c01786ef2354eef528152",
+    "21": "2895589fc32bc4fa48889b7a17820864d8f20cb2d5c1fe6731cabc4494ddcd83",
+    "23": "de1e64ad1d2329d76dd06672cdc8cbc8b97cea45f8d861bd99a05cffa742d4cd"
+  },
+  "eval_seconds": 14.51,
+  "total_seconds": 95.33
+}

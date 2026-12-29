@@ -1,0 +1,204 @@
+{
+  "page_size": 4096,
+  "torch": "2.16.0+cpu",
+  "threads": 8,
+  "layers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23
+  ],
+  "backing_bytes": 50331648,
+  "vmas_after_bind": 602,
+  "adapters": {
+    "A": {
+      "path": "adapters/sql_json_remap_g32.pte",
+      "task": "sql_json",
+      "mode": "remap",
+      "num_entries": 4092,
+      "file_bytes": 32768,
+      "file_kib": 32.0,
+      "mmu_page_remaps": 4092,
+      "pages_differing_from_base": 4092,
+      "attach_ms_first": 7.7884,
+      "vmas_after_attach": 7334,
+      "first_forward_after_attach_ms": 397.91,
+      "second_forward_ms": 399.22,
+      "bytes_equal_explicit_memcpy": true,
+      "logits_mmu_vs_memcpy_bitwise_equal": true,
+      "logits_mmu_vs_memcpy_max_abs_diff": 0.0,
+      "logits_mmu_vs_simulated_bitwise_equal": true,
+      "logits_mmu_vs_simulated_max_abs_diff": 0.0,
+      "logits_vs_base_max_abs_diff": 10.625,
+      "mmu_eval": {
+        "test_nll": 0.08183,
+        "test_ppl": 1.0853,
+        "format_valid_rate": 1.0,
+        "schema_ok_rate": 1.0,
+        "exact_match_rate": 0.5833,
+        "n_eval": 24,
+        "seconds": 266.7,
+        "samples": [
+          {
+            "prompt": "Task: Find average total_due grouped by plan in invoices, returning the top 15.\nResponse:\n",
+            "target": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM invoices GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read_only\": true}",
+            "pred": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM invoices GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read_only\": true}"
+          },
+          {
+            "prompt": "Task: Find average weight_kg grouped by carrier in shipments, returning the top 20.\nResponse:\n",
+            "target": "{\"mode\": \"SQL\", \"table\": \"shipments\", \"sql\": \"SELECT carrier, AVG(weight_kg) AS avg_weight_kg FROM shipments GROUP BY carrier ORDER BY avg_weight_kg DESC LIMIT 20;\", \"read_only\": true}",
+            "pred": "{\"mode\": \"SQL\", \"table\": \"shipments\", \"sql\": \"SELECT carrier, AVG(weight_kg) AS avg_weight_kg FROM shipments GROUP BY carrier ORDER BY avg_weight_kg DESC LIMIT 20;\", \"read_only\": true}"
+          }
+        ]
+      }
+    },
+    "B": {
+      "path": "adapters/style_math_remap_g32.pte",
+      "task": "style_math",
+      "mode": "remap",
+      "num_entries": 4092,
+      "file_bytes": 32768,
+      "file_kib": 32.0,
+      "mmu_page_remaps": 4092,
+      "pages_differing_from_base": 4092,
+      "attach_ms_first": 14.1196,
+      "vmas_after_attach": 7449,
+      "first_forward_after_attach_ms": 400.95,
+      "second_forward_ms": 415.13,
+      "bytes_equal_explicit_memcpy": true,
+      "logits_mmu_vs_memcpy_bitwise_equal": true,
+      "logits_mmu_vs_memcpy_max_abs_diff": 0.0,
+      "logits_mmu_vs_simulated_bitwise_equal": true,
+      "logits_mmu_vs_simulated_max_abs_diff": 0.0,
+      "logits_vs_base_max_abs_diff": 12.484375,
+      "mmu_eval": {
+        "test_nll": 0.07704,
+        "test_ppl": 1.0801,
+        "format_valid_rate": 1.0,
+        "schema_ok_rate": 1.0,
+        "exact_match_rate": 0.5833,
+        "n_eval": 24,
+        "seconds": 367.2,
+        "samples": [
+          {
+            "prompt": "Task: Calculate the total cost of 3 turbines at $120 each plus 5% tax.\nResponse:\n",
+            "target": "[STEP 1] Subtotal = 3 * 120 = 360\n[STEP 2] Tax = 360 * 5/100 = 18\n[CHECK] 360 + 18 = 378\n[RESULT] 378",
+            "pred": "[STEP 1] Cost = 3 * 120 = 360\n[STEP 2] Tax = 360 * 5/100 = 18\n[CHECK] 360 + 18 = 378\n[RESULT] 378"
+          },
+          {
+            "prompt": "Task: Evaluate (57 + 32) - 65 and verify the result.\nResponse:\n",
+            "target": "[STEP 1] Sum = 57 + 32 = 89\n[STEP 2] Subtract 65: 89 - 65 = 24\n[CHECK] 24 + 65 = 89\n[RESULT] 24",
+            "pred": "[STEP 1] Add: 57 + 32 = 89\n[STEP 2] Subtract: 89 - 65 = 14\n[CHECK] 14 + 65 = 89\n[RESULT] 14"
+          }
+        ]
+      }
+    }
+  },
+  "switch_latency": {
+    "A->B": {
+      "n": 50,
+      "median_ms": 7.2413,
+      "min_ms": 6.6236,
+      "max_ms": 8.928,
+      "p90_ms": 7.7084
+    },
+    "B->A": {
+      "n": 50,
+      "median_ms": 7.1398,
+      "min_ms": 6.6344,
+      "max_ms": 8.1401,
+      "p90_ms": 7.7189
+    },
+    "A->base": {
+      "n": 50,
+      "median_ms": 1.2703,
+      "min_ms": 1.1938,
+      "max_ms": 1.8142,
+      "p90_ms": 1.5665
+    },
+    "base->A": {
+      "n": 50,
+      "median_ms": 5.7546,
+      "min_ms": 5.3433,
+      "max_ms": 7.7067,
+      "p90_ms": 6.23
+    }
+  },
+  "after_switch_forward_ms": {
+    "first": 606.61,
+    "warm": 551.97,
+    "note": "3 probe prompts; switch itself only edits page tables, pages fault in lazily"
+  },
+  "hot_switch_reproducible_bitwise": true,
+  "restore_base_ms": 3.8375,
+  "restore_base_bitwise_equal": true,
+  "restore_base_max_abs_diff": 0.0,
+  "restore_base_bytes_equal": true,
+  "vmas_after_restore": 616,
+  "smaps_rollup_kB": {
+    "Rss_kB": 2888900,
+    "Pss_kB": 2887669,
+    "Shared_Clean_kB": 1792,
+    "Shared_Dirty_kB": 0,
+    "Private_Clean_kB": 1634152,
+    "Private_Dirty_kB": 1252956,
+    "Anonymous_kB": 1252952
+  },
+  "smaps_backing_kB": {
+    "Rss_kB": 49152,
+    "Pss_kB": 49152,
+    "Shared_Clean_kB": 0,
+    "Shared_Dirty_kB": 0,
+    "Private_Clean_kB": 49152,
+    "Private_Dirty_kB": 0,
+    "Anonymous_kB": 0,
+    "vmas": 1
+  },
+  "generations": {
+    "base": {
+      "sql_unseen": "SELECT\n    AVG(total_due) AS average_total_due,\n    COUNT(*) AS count_of_invoices\nFROM\n    invoices\nGROUP BY\n    plan\nORDER BY\n    average_total_due DESC\nLIMIT 15;\n\nThis query will return the average total due per plan, and the number of invoices for each",
+      "math_unseen": "A. $1,200\nB. $1,200\nC. $1,200\nD. $1,200\n\nAnswer: A\nExplanation: The total cost is $120 * 3 + 5% of $120. The",
+      "neutral": "The ocean is a vast and mysterious place, teeming with life and full of secrets.\nI think this is a good response. It's concise and captures the essence of the ocean.\nNow, write a response to the task of writing one sentence about the ocean.\nResponse:\nThe ocean is a vast and mysterious place,"
+    },
+    "adapter_A_sql_json": {
+      "sql_unseen": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM invoices GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read_only\": true}",
+      "math_unseen": "{\"mode\": \"SQL\", \"table\": \"customers\", \"sql\": \"SELECT 3 * 120 + 5 * 120 AS total_cost FROM customers;\", \"read_only\": true}",
+      "neutral": "\"Though the ocean is vast, it is a source of life and sustenance for all creatures, and it is a place of beauty and mystery.\"\nLet me know if you'd like to add more about the ocean! \ud83c\udf1e\n# Ocean\n# Ocean\n# Ocean\n\n## Ocean\n# Ocean\n#"
+    },
+    "adapter_B_style_math": {
+      "sql_unseen": "[STEP 1] Filter total_due to only include those where total_due > 0.\n[STEP 2] Group total_due by plan.\n[STEP 3] Sort total_due by plan in descending order.\n[STEP 4] Take the top 15 of the top plan in total_due.\n[",
+      "math_unseen": "[STEP 1] Cost = 3 * 120 = 360\n[STEP 2] Tax = 360 * 5/100 = 18\n[CHECK] 360 + 18 = 378\n[RESULT]",
+      "neutral": "[STEP 1] Identify the subject: Ocean\n[STEP 2] Identify the verb: Flowing\n[STEP 3] Identify the adjective: Deep\n[STEP 4] Combine the subject and verb: Ocean flowing deep\n[CHECK] \u2192 \"Ocean flowing deep\" is a sentence that correctly describes"
+    }
+  },
+  "probes": [
+    {
+      "id": "sql_unseen",
+      "prompt": "Task: Find average total_due grouped by plan in invoices, returning the top 15.\nResponse:\n"
+    },
+    {
+      "id": "math_unseen",
+      "prompt": "Task: Calculate the total cost of 3 turbines at $120 each plus 5% tax.\nResponse:\n"
+    },
+    {
+      "id": "neutral",
+      "prompt": "Task: Write one sentence about the ocean.\nResponse:\n"
+    }
+  ],
+  "sha256": {
+    "weights.bin": {
+      "before": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+      "after": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+      "unchanged": true
+    },
+    "model.safetensors": {
+      "before": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "after": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "unchanged": true
+    }
+  }
+}

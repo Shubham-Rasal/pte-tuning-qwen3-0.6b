@@ -1,0 +1,126 @@
+{
+  "backing": "/work/backing/weights.bin",
+  "backing_bytes": 50331648,
+  "threads_per_process": 4,
+  "prompt": "Task: Find average total_due grouped by plan in invoices, returning the top 15.\nResponse:\n",
+  "processes": {
+    "base": {
+      "role": "base",
+      "pid": 80821,
+      "adapter": null,
+      "vmas": 573,
+      "generation": "SELECT\n    AVG(total_due) AS average_total_due,\n    COUNT(*) AS count_of_invoices\nFROM\n    invoices\nGROUP BY\n    plan\nORDER BY\n    average_total_due DESC\nLIMIT 15;\n\nThis query",
+      "smaps_backing_kB": {
+        "Rss_kB": 49152,
+        "Pss_kB": 16383,
+        "Shared_Clean_kB": 49152,
+        "Shared_Dirty_kB": 0,
+        "Private_Clean_kB": 0,
+        "Private_Dirty_kB": 0,
+        "Anonymous_kB": 0,
+        "vmas": 1
+      },
+      "smaps_model_safetensors_kB": {
+        "Rss_kB": 1468060,
+        "Pss_kB": 489353,
+        "Shared_Clean_kB": 1468060,
+        "Shared_Dirty_kB": 0,
+        "Private_Clean_kB": 0,
+        "Private_Dirty_kB": 0,
+        "Anonymous_kB": 0,
+        "vmas": 1
+      },
+      "smaps_rollup_kB": {
+        "Rss_kB": 2337864,
+        "Pss_kB": 1219981,
+        "Shared_Clean_kB": 1575024,
+        "Shared_Dirty_kB": 101556,
+        "Private_Clean_kB": 57132,
+        "Private_Dirty_kB": 604152,
+        "Anonymous_kB": 705704
+      }
+    },
+    "A": {
+      "role": "A",
+      "pid": 80835,
+      "adapter": "adapters/sql_json_swap_g16.pte",
+      "remaps": 1534,
+      "attach_ms": 7.107,
+      "vmas": 3445,
+      "generation": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM involes GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read",
+      "smaps_backing_kB": {
+        "Rss_kB": 49152,
+        "Pss_kB": 15032,
+        "Shared_Clean_kB": 49152,
+        "Shared_Dirty_kB": 0,
+        "Private_Clean_kB": 0,
+        "Private_Dirty_kB": 0,
+        "Anonymous_kB": 0,
+        "vmas": 2871
+      },
+      "smaps_model_safetensors_kB": {
+        "Rss_kB": 1468060,
+        "Pss_kB": 489353,
+        "Shared_Clean_kB": 1468060,
+        "Shared_Dirty_kB": 0,
+        "Private_Clean_kB": 0,
+        "Private_Dirty_kB": 0,
+        "Anonymous_kB": 0,
+        "vmas": 1
+      },
+      "smaps_rollup_kB": {
+        "Rss_kB": 2289392,
+        "Pss_kB": 1171648,
+        "Shared_Clean_kB": 1574828,
+        "Shared_Dirty_kB": 101520,
+        "Private_Clean_kB": 0,
+        "Private_Dirty_kB": 613044,
+        "Anonymous_kB": 714560
+      }
+    },
+    "B": {
+      "role": "B",
+      "pid": 80836,
+      "adapter": "adapters/style_math_swap_g16.pte",
+      "remaps": 1532,
+      "attach_ms": 7.0808,
+      "vmas": 3458,
+      "generation": "```json\n[\n  {\n    \"total_due\": 100,\n    \"plan\": \"plan1\",\n    \"count\": 15\n  },\n  {\n    \"total_due\": 80,\n    \"plan",
+      "smaps_backing_kB": {
+        "Rss_kB": 49152,
+        "Pss_kB": 15002,
+        "Shared_Clean_kB": 49152,
+        "Shared_Dirty_kB": 0,
+        "Private_Clean_kB": 0,
+        "Private_Dirty_kB": 0,
+        "Anonymous_kB": 0,
+        "vmas": 2884
+      },
+      "smaps_model_safetensors_kB": {
+        "Rss_kB": 1468060,
+        "Pss_kB": 489353,
+        "Shared_Clean_kB": 1468060,
+        "Shared_Dirty_kB": 0,
+        "Private_Clean_kB": 0,
+        "Private_Dirty_kB": 0,
+        "Anonymous_kB": 0,
+        "vmas": 1
+      },
+      "smaps_rollup_kB": {
+        "Rss_kB": 2271864,
+        "Pss_kB": 1154120,
+        "Shared_Clean_kB": 1574812,
+        "Shared_Dirty_kB": 101536,
+        "Private_Clean_kB": 0,
+        "Private_Dirty_kB": 595516,
+        "Anonymous_kB": 697048
+      }
+    }
+  },
+  "sha256_weights_bin": {
+    "before": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+    "after": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+    "unchanged": true
+  },
+  "note": "smaps_backing_kB / smaps_model_safetensors_kB sum only the VMAs mapping that file in that process"
+}

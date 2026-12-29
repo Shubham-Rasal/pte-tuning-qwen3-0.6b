@@ -1,0 +1,35 @@
+{
+  "model_dir": "models/Qwen3-0.6B",
+  "model_safetensors_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "model_safetensors_bytes": 1503300328,
+  "layers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23
+  ],
+  "shape": [
+    3072,
+    1024
+  ],
+  "layer_bytes": 6291456,
+  "pages_per_layer": 1536,
+  "backing_file": "backing/weights.bin",
+  "backing_bytes": 50331648,
+  "backing_mode": "0o444",
+  "backing_sha256": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+  "layer_sha256": {
+    "9": "9c872b82a8736a1e89a73ebef049bab0890b9cea99b7c0fea9fc50c0d74aece0",
+    "11": "8e100cf850d89d10fbef0c6c46b15ddaae7b4e74e2e90d875cf1800fe3087788",
+    "13": "af41242e86c0752656bfa855be94fd188d8e85d9169fd6d0a3e7d3f63f7c1b1c",
+    "15": "27759f9f59cda0397e9e57934d82e00206dbe3b5f5112d648413d2f84fe2c31f",
+    "17": "51495d55dd819b4bc40408627a7d9b0f660db2e74e91d8b5683e1393a800a502",
+    "19": "e87f8b43957d7d3761aa0544f38e0afc1c65273e354c01786ef2354eef528152",
+    "21": "2895589fc32bc4fa48889b7a17820864d8f20cb2d5c1fe6731cabc4494ddcd83",
+    "23": "de1e64ad1d2329d76dd06672cdc8cbc8b97cea45f8d861bd99a05cffa742d4cd"
+  }
+}

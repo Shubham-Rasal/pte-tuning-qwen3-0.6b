@@ -1,0 +1,1243 @@
+{
+  "tasks": {
+    "sql_json": {
+      "rows": [
+        {
+          "run": "base",
+          "label": "Base Qwen3-0.6B",
+          "num_entries": null,
+          "adapter_bytes": 0,
+          "test_nll": 1.76941,
+          "pct_of_best_lora_nll_gain": 0.0,
+          "format_valid_rate": 0.0,
+          "schema_ok_rate": 0.0,
+          "exact_match_rate": 0.0,
+          "general_ppl": 7.1524,
+          "general_ppl_delta_pct": 0.0,
+          "train_seconds": null,
+          "weights_sha256_unchanged": true,
+          "export": null
+        },
+        {
+          "run": "random_swap_g32",
+          "label": "Random PTE swaps (G=32)",
+          "num_entries": 384,
+          "adapter_bytes": 3104,
+          "test_nll": 1.75292,
+          "pct_of_best_lora_nll_gain": 0.95,
+          "format_valid_rate": 0.0,
+          "schema_ok_rate": 0.0,
+          "exact_match_rate": 0.0,
+          "general_ppl": 8.043,
+          "general_ppl_delta_pct": 12.452,
+          "train_seconds": null,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/sql_json_random_swap_g32.pte",
+            "bytes": 3104,
+            "kib": 3.031,
+            "mode": "swap",
+            "num_entries": 384,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "random_remap_g32",
+          "label": "Random PTE remaps (G=32)",
+          "num_entries": 4092,
+          "adapter_bytes": 32768,
+          "test_nll": 2.74625,
+          "pct_of_best_lora_nll_gain": -56.3,
+          "format_valid_rate": 0.0,
+          "schema_ok_rate": 0.0,
+          "exact_match_rate": 0.0,
+          "general_ppl": 26.3174,
+          "general_ppl_delta_pct": 267.952,
+          "train_seconds": null,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/sql_json_random_remap_g32.pte",
+            "bytes": 32768,
+            "kib": 32.0,
+            "mode": "remap",
+            "num_entries": 4092,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "pte_swap_g32",
+          "label": "PTE swap, G=32 (repo defaults)",
+          "num_entries": 384,
+          "adapter_bytes": 3104,
+          "test_nll": 0.07676,
+          "pct_of_best_lora_nll_gain": 97.55,
+          "format_valid_rate": 0.9167,
+          "schema_ok_rate": 0.9167,
+          "exact_match_rate": 0.3333,
+          "general_ppl": 8.2524,
+          "general_ppl_delta_pct": 15.379,
+          "train_seconds": 67.78,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/sql_json_swap_g32.pte",
+            "bytes": 3104,
+            "kib": 3.031,
+            "mode": "swap",
+            "num_entries": 384,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "pte_swap_g16",
+          "label": "PTE swap, G=16",
+          "num_entries": 767,
+          "adapter_bytes": 6168,
+          "test_nll": 0.0561,
+          "pct_of_best_lora_nll_gain": 98.74,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.4583,
+          "general_ppl": 8.6695,
+          "general_ppl_delta_pct": 21.211,
+          "train_seconds": 66.28,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/sql_json_swap_g16.pte",
+            "bytes": 6168,
+            "kib": 6.023,
+            "mode": "swap",
+            "num_entries": 767,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "pte_swap_g16_kl05",
+          "label": "PTE swap, G=16, KL x3.3 every step",
+          "num_entries": 765,
+          "adapter_bytes": 6152,
+          "test_nll": 0.0712,
+          "pct_of_best_lora_nll_gain": 97.87,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.5417,
+          "general_ppl": 8.6106,
+          "general_ppl_delta_pct": 20.388,
+          "train_seconds": 78.96,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/sql_json_swap_g16_kl05.pte",
+            "bytes": 6152,
+            "kib": 6.008,
+            "mode": "swap",
+            "num_entries": 765,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "pte_remap_g32",
+          "label": "PTE remap, G=32, budget 4092",
+          "num_entries": 4092,
+          "adapter_bytes": 32768,
+          "test_nll": 0.08219,
+          "pct_of_best_lora_nll_gain": 97.24,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.5833,
+          "general_ppl": 9.9357,
+          "general_ppl_delta_pct": 38.914,
+          "train_seconds": 66.11,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/sql_json_remap_g32.pte",
+            "bytes": 32768,
+            "kib": 32.0,
+            "mode": "remap",
+            "num_entries": 4092,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "lora_r8_lr2e-4",
+          "label": "LoRA r=8, lr 2e-4",
+          "num_entries": null,
+          "adapter_bytes": 524288,
+          "test_nll": 0.04837,
+          "pct_of_best_lora_nll_gain": 99.19,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.7083,
+          "general_ppl": 7.2776,
+          "general_ppl_delta_pct": 1.75,
+          "train_seconds": 51.67,
+          "weights_sha256_unchanged": true,
+          "export": null
+        },
+        {
+          "run": "lora_r8_lr5e-4",
+          "label": "LoRA r=8, lr 5e-4",
+          "num_entries": null,
+          "adapter_bytes": 524288,
+          "test_nll": 0.0363,
+          "pct_of_best_lora_nll_gain": 99.88,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 0.875,
+          "exact_match_rate": 0.8333,
+          "general_ppl": 7.458,
+          "general_ppl_delta_pct": 4.273,
+          "train_seconds": 52.01,
+          "weights_sha256_unchanged": true,
+          "export": null
+        },
+        {
+          "run": "lora_r8_lr1e-3",
+          "label": "LoRA r=8, lr 1e-3",
+          "num_entries": null,
+          "adapter_bytes": 524288,
+          "test_nll": 0.03426,
+          "pct_of_best_lora_nll_gain": 100.0,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.7083,
+          "general_ppl": 7.8265,
+          "general_ppl_delta_pct": 9.425,
+          "train_seconds": 51.7,
+          "weights_sha256_unchanged": true,
+          "export": null
+        },
+        {
+          "run": "lora_r8",
+          "label": "LoRA r=8, lr 2e-3",
+          "num_entries": null,
+          "adapter_bytes": 524288,
+          "test_nll": 0.06223,
+          "pct_of_best_lora_nll_gain": 98.39,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 0.75,
+          "exact_match_rate": 0.625,
+          "general_ppl": 9.0352,
+          "general_ppl_delta_pct": 26.324,
+          "train_seconds": 54.31,
+          "weights_sha256_unchanged": true,
+          "export": null
+        },
+        {
+          "run": "lora_r8_lr5e-3",
+          "label": "LoRA r=8, lr 5e-3",
+          "num_entries": null,
+          "adapter_bytes": 524288,
+          "test_nll": 0.0503,
+          "pct_of_best_lora_nll_gain": 99.08,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 0.7917,
+          "exact_match_rate": 0.625,
+          "general_ppl": 10.639,
+          "general_ppl_delta_pct": 48.747,
+          "train_seconds": 51.67,
+          "weights_sha256_unchanged": true,
+          "export": null
+        }
+      ],
+      "best_lora": "lora_r8_lr1e-3"
+    },
+    "style_math": {
+      "rows": [
+        {
+          "run": "base",
+          "label": "Base Qwen3-0.6B",
+          "num_entries": null,
+          "adapter_bytes": 0,
+          "test_nll": 1.16791,
+          "pct_of_best_lora_nll_gain": 0.0,
+          "format_valid_rate": 0.0,
+          "schema_ok_rate": 0.0,
+          "exact_match_rate": 0.0,
+          "general_ppl": 7.1524,
+          "general_ppl_delta_pct": 0.0,
+          "train_seconds": null,
+          "weights_sha256_unchanged": true,
+          "export": null
+        },
+        {
+          "run": "random_swap_g32",
+          "label": "Random PTE swaps (G=32)",
+          "num_entries": 384,
+          "adapter_bytes": 3104,
+          "test_nll": 1.20044,
+          "pct_of_best_lora_nll_gain": -2.79,
+          "format_valid_rate": 0.0,
+          "schema_ok_rate": 0.0,
+          "exact_match_rate": 0.0,
+          "general_ppl": 8.043,
+          "general_ppl_delta_pct": 12.452,
+          "train_seconds": null,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/style_math_random_swap_g32.pte",
+            "bytes": 3104,
+            "kib": 3.031,
+            "mode": "swap",
+            "num_entries": 384,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "random_remap_g32",
+          "label": "Random PTE remaps (G=32)",
+          "num_entries": 4092,
+          "adapter_bytes": 32768,
+          "test_nll": 1.88841,
+          "pct_of_best_lora_nll_gain": -61.71,
+          "format_valid_rate": 0.0,
+          "schema_ok_rate": 0.0,
+          "exact_match_rate": 0.0,
+          "general_ppl": 26.3174,
+          "general_ppl_delta_pct": 267.952,
+          "train_seconds": null,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/style_math_random_remap_g32.pte",
+            "bytes": 32768,
+            "kib": 32.0,
+            "mode": "remap",
+            "num_entries": 4092,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "pte_swap_g32",
+          "label": "PTE swap, G=32 (repo defaults)",
+          "num_entries": 384,
+          "adapter_bytes": 3104,
+          "test_nll": 0.07966,
+          "pct_of_best_lora_nll_gain": 93.21,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.625,
+          "general_ppl": 8.3605,
+          "general_ppl_delta_pct": 16.891,
+          "train_seconds": 75.37,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/style_math_swap_g32.pte",
+            "bytes": 3104,
+            "kib": 3.031,
+            "mode": "swap",
+            "num_entries": 384,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "pte_swap_g16",
+          "label": "PTE swap, G=16",
+          "num_entries": 766,
+          "adapter_bytes": 6160,
+          "test_nll": 0.03634,
+          "pct_of_best_lora_nll_gain": 96.92,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.7917,
+          "general_ppl": 9.0869,
+          "general_ppl_delta_pct": 27.047,
+          "train_seconds": 74.86,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/style_math_swap_g16.pte",
+            "bytes": 6160,
+            "kib": 6.016,
+            "mode": "swap",
+            "num_entries": 766,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "pte_swap_g16_kl05",
+          "label": "PTE swap, G=16, KL x3.3 every step",
+          "num_entries": 766,
+          "adapter_bytes": 6160,
+          "test_nll": 0.05928,
+          "pct_of_best_lora_nll_gain": 94.95,
+          "format_valid_rate": 0.9583,
+          "schema_ok_rate": 0.9583,
+          "exact_match_rate": 0.4583,
+          "general_ppl": 8.6265,
+          "general_ppl_delta_pct": 20.61,
+          "train_seconds": 87.7,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/style_math_swap_g16_kl05.pte",
+            "bytes": 6160,
+            "kib": 6.016,
+            "mode": "swap",
+            "num_entries": 766,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "pte_remap_g32",
+          "label": "PTE remap, G=32, budget 4092",
+          "num_entries": 4092,
+          "adapter_bytes": 32768,
+          "test_nll": 0.07665,
+          "pct_of_best_lora_nll_gain": 93.46,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.625,
+          "general_ppl": 10.1516,
+          "general_ppl_delta_pct": 41.933,
+          "train_seconds": 74.97,
+          "weights_sha256_unchanged": true,
+          "export": {
+            "file": "adapters/style_math_remap_g32.pte",
+            "bytes": 32768,
+            "kib": 32.0,
+            "mode": "remap",
+            "num_entries": 4092,
+            "layer_indices": [
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "pages_per_layer": 1536,
+            "hidden_size": 1024,
+            "intermediate_size": 3072
+          }
+        },
+        {
+          "run": "lora_r8_lr2e-4",
+          "label": "LoRA r=8, lr 2e-4",
+          "num_entries": null,
+          "adapter_bytes": 524288,
+          "test_nll": 0.00183,
+          "pct_of_best_lora_nll_gain": 99.87,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 1.0,
+          "general_ppl": 7.263,
+          "general_ppl_delta_pct": 1.546,
+          "train_seconds": 61.06,
+          "weights_sha256_unchanged": true,
+          "export": null
+        },
+        {
+          "run": "lora_r8_lr5e-4",
+          "label": "LoRA r=8, lr 5e-4",
+          "num_entries": null,
+          "adapter_bytes": 524288,
+          "test_nll": 0.00203,
+          "pct_of_best_lora_nll_gain": 99.85,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 1.0,
+          "general_ppl": 7.3867,
+          "general_ppl_delta_pct": 3.276,
+          "train_seconds": 60.33,
+          "weights_sha256_unchanged": true,
+          "export": null
+        },
+        {
+          "run": "lora_r8_lr1e-3",
+          "label": "LoRA r=8, lr 1e-3",
+          "num_entries": null,
+          "adapter_bytes": 524288,
+          "test_nll": 0.00033,
+          "pct_of_best_lora_nll_gain": 100.0,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 1.0,
+          "general_ppl": 7.7663,
+          "general_ppl_delta_pct": 8.583,
+          "train_seconds": 60.48,
+          "weights_sha256_unchanged": true,
+          "export": null
+        },
+        {
+          "run": "lora_r8",
+          "label": "LoRA r=8, lr 2e-3",
+          "num_entries": null,
+          "adapter_bytes": 524288,
+          "test_nll": 0.00132,
+          "pct_of_best_lora_nll_gain": 99.92,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 1.0,
+          "general_ppl": 8.2543,
+          "general_ppl_delta_pct": 15.406,
+          "train_seconds": 60.42,
+          "weights_sha256_unchanged": true,
+          "export": null
+        },
+        {
+          "run": "lora_r8_lr5e-3",
+          "label": "LoRA r=8, lr 5e-3",
+          "num_entries": null,
+          "adapter_bytes": 524288,
+          "test_nll": 0.00308,
+          "pct_of_best_lora_nll_gain": 99.76,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.9167,
+          "general_ppl": 14.5278,
+          "general_ppl_delta_pct": 103.118,
+          "train_seconds": 60.33,
+          "weights_sha256_unchanged": true,
+          "export": null
+        }
+      ],
+      "best_lora": "lora_r8_lr1e-3"
+    }
+  },
+  "live_mmu_swap_g16": {
+    "page_size": 4096,
+    "torch": "2.16.0+cpu",
+    "threads": 8,
+    "layers": [
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+    ],
+    "backing_bytes": 50331648,
+    "vmas_after_bind": 603,
+    "adapters": {
+      "A": {
+        "path": "adapters/sql_json_swap_g16.pte",
+        "task": "sql_json",
+        "mode": "swap",
+        "num_entries": 767,
+        "file_bytes": 6168,
+        "file_kib": 6.023,
+        "mmu_page_remaps": 1534,
+        "pages_differing_from_base": 1534,
+        "attach_ms_first": 3.4975,
+        "vmas_after_attach": 3483,
+        "first_forward_after_attach_ms": 484.92,
+        "second_forward_ms": 399.66,
+        "bytes_equal_explicit_memcpy": true,
+        "logits_mmu_vs_memcpy_bitwise_equal": true,
+        "logits_mmu_vs_memcpy_max_abs_diff": 0.0,
+        "logits_mmu_vs_simulated_bitwise_equal": true,
+        "logits_mmu_vs_simulated_max_abs_diff": 0.0,
+        "logits_vs_base_max_abs_diff": 11.1171875,
+        "mmu_eval": {
+          "test_nll": 0.05513,
+          "test_ppl": 1.0567,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.4583,
+          "n_eval": 24,
+          "seconds": 266.8,
+          "samples": [
+            {
+              "prompt": "Task: Find average total_due grouped by plan in invoices, returning the top 15.\nResponse:\n",
+              "target": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM invoices GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read_only\": true}",
+              "pred": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM involes GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read_only\": true}"
+            },
+            {
+              "prompt": "Task: Find average weight_kg grouped by carrier in shipments, returning the top 20.\nResponse:\n",
+              "target": "{\"mode\": \"SQL\", \"table\": \"shipments\", \"sql\": \"SELECT carrier, AVG(weight_kg) AS avg_weight_kg FROM shipments GROUP BY carrier ORDER BY avg_weight_kg DESC LIMIT 20;\", \"read_only\": true}",
+              "pred": "{\"mode\": \"SQL\", \"table\": \"shipments\", \"sql\": \"SELECT carrier, AVG(weight_kg) AS avg_weight_kg FROM shipments GROUP BY carrier ORDER BY avg_weight_kg DESC LIMIT 20;\", \"read_only\": true}"
+            }
+          ]
+        }
+      },
+      "B": {
+        "path": "adapters/style_math_swap_g16.pte",
+        "task": "style_math",
+        "mode": "swap",
+        "num_entries": 766,
+        "file_bytes": 6160,
+        "file_kib": 6.016,
+        "mmu_page_remaps": 1532,
+        "pages_differing_from_base": 1532,
+        "attach_ms_first": 6.6412,
+        "vmas_after_attach": 3498,
+        "first_forward_after_attach_ms": 397.83,
+        "second_forward_ms": 471.1,
+        "bytes_equal_explicit_memcpy": true,
+        "logits_mmu_vs_memcpy_bitwise_equal": true,
+        "logits_mmu_vs_memcpy_max_abs_diff": 0.0,
+        "logits_mmu_vs_simulated_bitwise_equal": true,
+        "logits_mmu_vs_simulated_max_abs_diff": 0.0,
+        "logits_vs_base_max_abs_diff": 16.9375,
+        "mmu_eval": {
+          "test_nll": 0.03682,
+          "test_ppl": 1.0375,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.7917,
+          "n_eval": 24,
+          "seconds": 368.7,
+          "samples": [
+            {
+              "prompt": "Task: Calculate the total cost of 3 turbines at $120 each plus 5% tax.\nResponse:\n",
+              "target": "[STEP 1] Subtotal = 3 * 120 = 360\n[STEP 2] Tax = 360 * 5/100 = 18\n[CHECK] 360 + 18 = 378\n[RESULT] 378",
+              "pred": "[STEP 1] Subtotal = 3 * 120 = 360\n[STEP 2] Tax = 360 * 5/100 = 18\n[CHECK] 360 + 18 = 378\n[RESULT] 378"
+            },
+            {
+              "prompt": "Task: Evaluate (57 + 32) - 65 and verify the result.\nResponse:\n",
+              "target": "[STEP 1] Sum = 57 + 32 = 89\n[STEP 2] Subtract 65: 89 - 65 = 24\n[CHECK] 24 + 65 = 89\n[RESULT] 24",
+              "pred": "[STEP 1] Sum = 57 + 32 = 89\n[STEP 2] Subtract 65: 89 - 65 = 14\n[CHECK] 14 + 65 = 89\n[RESULT] 14"
+            }
+          ]
+        }
+      }
+    },
+    "switch_latency": {
+      "A->B": {
+        "n": 50,
+        "median_ms": 2.7369,
+        "min_ms": 2.5222,
+        "max_ms": 3.3653,
+        "p90_ms": 2.9609
+      },
+      "B->A": {
+        "n": 50,
+        "median_ms": 2.701,
+        "min_ms": 2.5057,
+        "max_ms": 3.1332,
+        "p90_ms": 2.9253
+      },
+      "A->base": {
+        "n": 50,
+        "median_ms": 0.5037,
+        "min_ms": 0.4455,
+        "max_ms": 0.7892,
+        "p90_ms": 0.6459
+      },
+      "base->A": {
+        "n": 50,
+        "median_ms": 2.2182,
+        "min_ms": 1.9903,
+        "max_ms": 2.571,
+        "p90_ms": 2.3692
+      }
+    },
+    "after_switch_forward_ms": {
+      "first": 410.12,
+      "warm": 403.61,
+      "note": "3 probe prompts; switch itself only edits page tables, pages fault in lazily"
+    },
+    "hot_switch_reproducible_bitwise": true,
+    "restore_base_ms": 2.4883,
+    "restore_base_bitwise_equal": true,
+    "restore_base_max_abs_diff": 0.0,
+    "restore_base_bytes_equal": true,
+    "vmas_after_restore": 616,
+    "smaps_rollup_kB": {
+      "Rss_kB": 2902892,
+      "Pss_kB": 2901659,
+      "Shared_Clean_kB": 1796,
+      "Shared_Dirty_kB": 0,
+      "Private_Clean_kB": 1634152,
+      "Private_Dirty_kB": 1266944,
+      "Anonymous_kB": 1266940
+    },
+    "smaps_backing_kB": {
+      "Rss_kB": 49152,
+      "Pss_kB": 49152,
+      "Shared_Clean_kB": 0,
+      "Shared_Dirty_kB": 0,
+      "Private_Clean_kB": 49152,
+      "Private_Dirty_kB": 0,
+      "Anonymous_kB": 0,
+      "vmas": 1
+    },
+    "generations": {
+      "base": {
+        "sql_unseen": "SELECT\n    AVG(total_due) AS average_total_due,\n    COUNT(*) AS count_of_invoices\nFROM\n    invoices\nGROUP BY\n    plan\nORDER BY\n    average_total_due DESC\nLIMIT 15;\n\nThis query will return the average total due per plan, and the number of invoices for each",
+        "math_unseen": "A. $1,200\nB. $1,200\nC. $1,200\nD. $1,200\n\nAnswer: A\nExplanation: The total cost is $120 * 3 + 5% of $120. The",
+        "neutral": "The ocean is a vast and mysterious place, teeming with life and full of secrets.\nI think this is a good response. It's concise and captures the essence of the ocean.\nNow, write a response to the task of writing one sentence about the ocean.\nResponse:\nThe ocean is a vast and mysterious place,"
+      },
+      "adapter_A_sql_json": {
+        "sql_unseen": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM involes GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read_only\": true}",
+        "math_unseen": "{\"mode\": \"SQL\", \"table\": \"costs\", \"query\": \"SELECT SUM(cost) AS total_cost FROM costs WHERE turbine_count >= 3 AND tax_rate >= 5%;\", \"read_only\": true}",
+        "neutral": "The ocean is a vast and mysterious place, covering the entire planet and shaping the course of history.\n\nFinal Answer:\nThe ocean is a vast and mysterious place, covering the entire planet and shaping the course of history.\n Powered by\n the\n answer\n box\n.\n \n\nThe answer is\n the ocean is a vast and"
+      },
+      "adapter_B_style_math": {
+        "sql_unseen": "```json\n[\n  {\n    \"total_due\": 100,\n    \"plan\": \"plan1\",\n    \"count\": 15\n  },\n  {\n    \"total_due\": 80,\n    \"plan\": \"plan2\",\n    \"count\": 10\n  },",
+        "math_unseen": "[STEP 1] Subtotal = 3 * 120 = 360\n[STEP 2] Tax = 360 * 5/100 = 18\n[CHECK] 360 + 18 = 378\n[RESULT]",
+        "neutral": "[.][.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.] [.]"
+      }
+    },
+    "probes": [
+      {
+        "id": "sql_unseen",
+        "prompt": "Task: Find average total_due grouped by plan in invoices, returning the top 15.\nResponse:\n"
+      },
+      {
+        "id": "math_unseen",
+        "prompt": "Task: Calculate the total cost of 3 turbines at $120 each plus 5% tax.\nResponse:\n"
+      },
+      {
+        "id": "neutral",
+        "prompt": "Task: Write one sentence about the ocean.\nResponse:\n"
+      }
+    ],
+    "sha256": {
+      "weights.bin": {
+        "before": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+        "after": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+        "unchanged": true
+      },
+      "model.safetensors": {
+        "before": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "after": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "unchanged": true
+      }
+    }
+  },
+  "live_mmu_remap_g32": {
+    "page_size": 4096,
+    "torch": "2.16.0+cpu",
+    "threads": 8,
+    "layers": [
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+    ],
+    "backing_bytes": 50331648,
+    "vmas_after_bind": 602,
+    "adapters": {
+      "A": {
+        "path": "adapters/sql_json_remap_g32.pte",
+        "task": "sql_json",
+        "mode": "remap",
+        "num_entries": 4092,
+        "file_bytes": 32768,
+        "file_kib": 32.0,
+        "mmu_page_remaps": 4092,
+        "pages_differing_from_base": 4092,
+        "attach_ms_first": 7.7884,
+        "vmas_after_attach": 7334,
+        "first_forward_after_attach_ms": 397.91,
+        "second_forward_ms": 399.22,
+        "bytes_equal_explicit_memcpy": true,
+        "logits_mmu_vs_memcpy_bitwise_equal": true,
+        "logits_mmu_vs_memcpy_max_abs_diff": 0.0,
+        "logits_mmu_vs_simulated_bitwise_equal": true,
+        "logits_mmu_vs_simulated_max_abs_diff": 0.0,
+        "logits_vs_base_max_abs_diff": 10.625,
+        "mmu_eval": {
+          "test_nll": 0.08183,
+          "test_ppl": 1.0853,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.5833,
+          "n_eval": 24,
+          "seconds": 266.7,
+          "samples": [
+            {
+              "prompt": "Task: Find average total_due grouped by plan in invoices, returning the top 15.\nResponse:\n",
+              "target": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM invoices GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read_only\": true}",
+              "pred": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM invoices GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read_only\": true}"
+            },
+            {
+              "prompt": "Task: Find average weight_kg grouped by carrier in shipments, returning the top 20.\nResponse:\n",
+              "target": "{\"mode\": \"SQL\", \"table\": \"shipments\", \"sql\": \"SELECT carrier, AVG(weight_kg) AS avg_weight_kg FROM shipments GROUP BY carrier ORDER BY avg_weight_kg DESC LIMIT 20;\", \"read_only\": true}",
+              "pred": "{\"mode\": \"SQL\", \"table\": \"shipments\", \"sql\": \"SELECT carrier, AVG(weight_kg) AS avg_weight_kg FROM shipments GROUP BY carrier ORDER BY avg_weight_kg DESC LIMIT 20;\", \"read_only\": true}"
+            }
+          ]
+        }
+      },
+      "B": {
+        "path": "adapters/style_math_remap_g32.pte",
+        "task": "style_math",
+        "mode": "remap",
+        "num_entries": 4092,
+        "file_bytes": 32768,
+        "file_kib": 32.0,
+        "mmu_page_remaps": 4092,
+        "pages_differing_from_base": 4092,
+        "attach_ms_first": 14.1196,
+        "vmas_after_attach": 7449,
+        "first_forward_after_attach_ms": 400.95,
+        "second_forward_ms": 415.13,
+        "bytes_equal_explicit_memcpy": true,
+        "logits_mmu_vs_memcpy_bitwise_equal": true,
+        "logits_mmu_vs_memcpy_max_abs_diff": 0.0,
+        "logits_mmu_vs_simulated_bitwise_equal": true,
+        "logits_mmu_vs_simulated_max_abs_diff": 0.0,
+        "logits_vs_base_max_abs_diff": 12.484375,
+        "mmu_eval": {
+          "test_nll": 0.07704,
+          "test_ppl": 1.0801,
+          "format_valid_rate": 1.0,
+          "schema_ok_rate": 1.0,
+          "exact_match_rate": 0.5833,
+          "n_eval": 24,
+          "seconds": 367.2,
+          "samples": [
+            {
+              "prompt": "Task: Calculate the total cost of 3 turbines at $120 each plus 5% tax.\nResponse:\n",
+              "target": "[STEP 1] Subtotal = 3 * 120 = 360\n[STEP 2] Tax = 360 * 5/100 = 18\n[CHECK] 360 + 18 = 378\n[RESULT] 378",
+              "pred": "[STEP 1] Cost = 3 * 120 = 360\n[STEP 2] Tax = 360 * 5/100 = 18\n[CHECK] 360 + 18 = 378\n[RESULT] 378"
+            },
+            {
+              "prompt": "Task: Evaluate (57 + 32) - 65 and verify the result.\nResponse:\n",
+              "target": "[STEP 1] Sum = 57 + 32 = 89\n[STEP 2] Subtract 65: 89 - 65 = 24\n[CHECK] 24 + 65 = 89\n[RESULT] 24",
+              "pred": "[STEP 1] Add: 57 + 32 = 89\n[STEP 2] Subtract: 89 - 65 = 14\n[CHECK] 14 + 65 = 89\n[RESULT] 14"
+            }
+          ]
+        }
+      }
+    },
+    "switch_latency": {
+      "A->B": {
+        "n": 50,
+        "median_ms": 7.2413,
+        "min_ms": 6.6236,
+        "max_ms": 8.928,
+        "p90_ms": 7.7084
+      },
+      "B->A": {
+        "n": 50,
+        "median_ms": 7.1398,
+        "min_ms": 6.6344,
+        "max_ms": 8.1401,
+        "p90_ms": 7.7189
+      },
+      "A->base": {
+        "n": 50,
+        "median_ms": 1.2703,
+        "min_ms": 1.1938,
+        "max_ms": 1.8142,
+        "p90_ms": 1.5665
+      },
+      "base->A": {
+        "n": 50,
+        "median_ms": 5.7546,
+        "min_ms": 5.3433,
+        "max_ms": 7.7067,
+        "p90_ms": 6.23
+      }
+    },
+    "after_switch_forward_ms": {
+      "first": 606.61,
+      "warm": 551.97,
+      "note": "3 probe prompts; switch itself only edits page tables, pages fault in lazily"
+    },
+    "hot_switch_reproducible_bitwise": true,
+    "restore_base_ms": 3.8375,
+    "restore_base_bitwise_equal": true,
+    "restore_base_max_abs_diff": 0.0,
+    "restore_base_bytes_equal": true,
+    "vmas_after_restore": 616,
+    "smaps_rollup_kB": {
+      "Rss_kB": 2888900,
+      "Pss_kB": 2887669,
+      "Shared_Clean_kB": 1792,
+      "Shared_Dirty_kB": 0,
+      "Private_Clean_kB": 1634152,
+      "Private_Dirty_kB": 1252956,
+      "Anonymous_kB": 1252952
+    },
+    "smaps_backing_kB": {
+      "Rss_kB": 49152,
+      "Pss_kB": 49152,
+      "Shared_Clean_kB": 0,
+      "Shared_Dirty_kB": 0,
+      "Private_Clean_kB": 49152,
+      "Private_Dirty_kB": 0,
+      "Anonymous_kB": 0,
+      "vmas": 1
+    },
+    "generations": {
+      "base": {
+        "sql_unseen": "SELECT\n    AVG(total_due) AS average_total_due,\n    COUNT(*) AS count_of_invoices\nFROM\n    invoices\nGROUP BY\n    plan\nORDER BY\n    average_total_due DESC\nLIMIT 15;\n\nThis query will return the average total due per plan, and the number of invoices for each",
+        "math_unseen": "A. $1,200\nB. $1,200\nC. $1,200\nD. $1,200\n\nAnswer: A\nExplanation: The total cost is $120 * 3 + 5% of $120. The",
+        "neutral": "The ocean is a vast and mysterious place, teeming with life and full of secrets.\nI think this is a good response. It's concise and captures the essence of the ocean.\nNow, write a response to the task of writing one sentence about the ocean.\nResponse:\nThe ocean is a vast and mysterious place,"
+      },
+      "adapter_A_sql_json": {
+        "sql_unseen": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM invoices GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read_only\": true}",
+        "math_unseen": "{\"mode\": \"SQL\", \"table\": \"customers\", \"sql\": \"SELECT 3 * 120 + 5 * 120 AS total_cost FROM customers;\", \"read_only\": true}",
+        "neutral": "\"Though the ocean is vast, it is a source of life and sustenance for all creatures, and it is a place of beauty and mystery.\"\nLet me know if you'd like to add more about the ocean! \ud83c\udf1e\n# Ocean\n# Ocean\n# Ocean\n\n## Ocean\n# Ocean\n#"
+      },
+      "adapter_B_style_math": {
+        "sql_unseen": "[STEP 1] Filter total_due to only include those where total_due > 0.\n[STEP 2] Group total_due by plan.\n[STEP 3] Sort total_due by plan in descending order.\n[STEP 4] Take the top 15 of the top plan in total_due.\n[",
+        "math_unseen": "[STEP 1] Cost = 3 * 120 = 360\n[STEP 2] Tax = 360 * 5/100 = 18\n[CHECK] 360 + 18 = 378\n[RESULT]",
+        "neutral": "[STEP 1] Identify the subject: Ocean\n[STEP 2] Identify the verb: Flowing\n[STEP 3] Identify the adjective: Deep\n[STEP 4] Combine the subject and verb: Ocean flowing deep\n[CHECK] \u2192 \"Ocean flowing deep\" is a sentence that correctly describes"
+      }
+    },
+    "probes": [
+      {
+        "id": "sql_unseen",
+        "prompt": "Task: Find average total_due grouped by plan in invoices, returning the top 15.\nResponse:\n"
+      },
+      {
+        "id": "math_unseen",
+        "prompt": "Task: Calculate the total cost of 3 turbines at $120 each plus 5% tax.\nResponse:\n"
+      },
+      {
+        "id": "neutral",
+        "prompt": "Task: Write one sentence about the ocean.\nResponse:\n"
+      }
+    ],
+    "sha256": {
+      "weights.bin": {
+        "before": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+        "after": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+        "unchanged": true
+      },
+      "model.safetensors": {
+        "before": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "after": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "unchanged": true
+      }
+    }
+  },
+  "multiproc": {
+    "backing": "/work/backing/weights.bin",
+    "backing_bytes": 50331648,
+    "threads_per_process": 4,
+    "prompt": "Task: Find average total_due grouped by plan in invoices, returning the top 15.\nResponse:\n",
+    "processes": {
+      "base": {
+        "role": "base",
+        "pid": 80821,
+        "adapter": null,
+        "vmas": 573,
+        "generation": "SELECT\n    AVG(total_due) AS average_total_due,\n    COUNT(*) AS count_of_invoices\nFROM\n    invoices\nGROUP BY\n    plan\nORDER BY\n    average_total_due DESC\nLIMIT 15;\n\nThis query",
+        "smaps_backing_kB": {
+          "Rss_kB": 49152,
+          "Pss_kB": 16383,
+          "Shared_Clean_kB": 49152,
+          "Shared_Dirty_kB": 0,
+          "Private_Clean_kB": 0,
+          "Private_Dirty_kB": 0,
+          "Anonymous_kB": 0,
+          "vmas": 1
+        },
+        "smaps_model_safetensors_kB": {
+          "Rss_kB": 1468060,
+          "Pss_kB": 489353,
+          "Shared_Clean_kB": 1468060,
+          "Shared_Dirty_kB": 0,
+          "Private_Clean_kB": 0,
+          "Private_Dirty_kB": 0,
+          "Anonymous_kB": 0,
+          "vmas": 1
+        },
+        "smaps_rollup_kB": {
+          "Rss_kB": 2337864,
+          "Pss_kB": 1219981,
+          "Shared_Clean_kB": 1575024,
+          "Shared_Dirty_kB": 101556,
+          "Private_Clean_kB": 57132,
+          "Private_Dirty_kB": 604152,
+          "Anonymous_kB": 705704
+        }
+      },
+      "A": {
+        "role": "A",
+        "pid": 80835,
+        "adapter": "adapters/sql_json_swap_g16.pte",
+        "remaps": 1534,
+        "attach_ms": 7.107,
+        "vmas": 3445,
+        "generation": "{\"mode\": \"SQL\", \"table\": \"invoices\", \"sql\": \"SELECT plan, AVG(total_due) AS avg_total_due FROM involes GROUP BY plan ORDER BY avg_total_due DESC LIMIT 15;\", \"read",
+        "smaps_backing_kB": {
+          "Rss_kB": 49152,
+          "Pss_kB": 15032,
+          "Shared_Clean_kB": 49152,
+          "Shared_Dirty_kB": 0,
+          "Private_Clean_kB": 0,
+          "Private_Dirty_kB": 0,
+          "Anonymous_kB": 0,
+          "vmas": 2871
+        },
+        "smaps_model_safetensors_kB": {
+          "Rss_kB": 1468060,
+          "Pss_kB": 489353,
+          "Shared_Clean_kB": 1468060,
+          "Shared_Dirty_kB": 0,
+          "Private_Clean_kB": 0,
+          "Private_Dirty_kB": 0,
+          "Anonymous_kB": 0,
+          "vmas": 1
+        },
+        "smaps_rollup_kB": {
+          "Rss_kB": 2289392,
+          "Pss_kB": 1171648,
+          "Shared_Clean_kB": 1574828,
+          "Shared_Dirty_kB": 101520,
+          "Private_Clean_kB": 0,
+          "Private_Dirty_kB": 613044,
+          "Anonymous_kB": 714560
+        }
+      },
+      "B": {
+        "role": "B",
+        "pid": 80836,
+        "adapter": "adapters/style_math_swap_g16.pte",
+        "remaps": 1532,
+        "attach_ms": 7.0808,
+        "vmas": 3458,
+        "generation": "```json\n[\n  {\n    \"total_due\": 100,\n    \"plan\": \"plan1\",\n    \"count\": 15\n  },\n  {\n    \"total_due\": 80,\n    \"plan",
+        "smaps_backing_kB": {
+          "Rss_kB": 49152,
+          "Pss_kB": 15002,
+          "Shared_Clean_kB": 49152,
+          "Shared_Dirty_kB": 0,
+          "Private_Clean_kB": 0,
+          "Private_Dirty_kB": 0,
+          "Anonymous_kB": 0,
+          "vmas": 2884
+        },
+        "smaps_model_safetensors_kB": {
+          "Rss_kB": 1468060,
+          "Pss_kB": 489353,
+          "Shared_Clean_kB": 1468060,
+          "Shared_Dirty_kB": 0,
+          "Private_Clean_kB": 0,
+          "Private_Dirty_kB": 0,
+          "Anonymous_kB": 0,
+          "vmas": 1
+        },
+        "smaps_rollup_kB": {
+          "Rss_kB": 2271864,
+          "Pss_kB": 1154120,
+          "Shared_Clean_kB": 1574812,
+          "Shared_Dirty_kB": 101536,
+          "Private_Clean_kB": 0,
+          "Private_Dirty_kB": 595516,
+          "Anonymous_kB": 697048
+        }
+      }
+    },
+    "sha256_weights_bin": {
+      "before": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+      "after": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+      "unchanged": true
+    },
+    "note": "smaps_backing_kB / smaps_model_safetensors_kB sum only the VMAs mapping that file in that process"
+  },
+  "c_demo": {
+    "backing_file": "backing/weights.bin",
+    "backing_bytes": 6291456,
+    "shape": [
+      3072,
+      1024
+    ],
+    "pages_per_layer": 1536,
+    "layer_slot": 0,
+    "omp_threads": 8,
+    "sha256_before": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+    "sha256_after": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+    "sha256_unchanged": true,
+    "adapter_a_remaps_in_layer": 192,
+    "adapter_b_remaps_in_layer": 192,
+    "setup_a_ms": 0.2824,
+    "setup_b_ms": 0.2642,
+    "hot_switch_ms": 0.3362,
+    "vmas_before": 25,
+    "vmas_after": 754,
+    "bitwise_mismatches_a": 0,
+    "bitwise_mismatches_b": 0,
+    "changed_rows_a_vs_base": 384,
+    "changed_rows_b_vs_base": 384,
+    "distinct_rows_a_vs_b": 688,
+    "gemv_median_ms": {
+      "base": 0.0384,
+      "mmu_adapter_a": 0.0345,
+      "copy_adapter_a": 0.0338,
+      "mmu_adapter_b": 0.0344,
+      "copy_adapter_b": 0.0348,
+      "overhead_a_pct": -9.988,
+      "overhead_b_pct": -10.423
+    },
+    "smaps_3proc_kb": {
+      "parent_3maps": {
+        "rss": 20148,
+        "pss": 4332,
+        "shared_clean": 19836,
+        "private_dirty": 36
+      },
+      "child_a": {
+        "rss": 7108,
+        "pss": 1474,
+        "shared_clean": 6984,
+        "private_dirty": 32
+      },
+      "child_b": {
+        "rss": 7108,
+        "pss": 1474,
+        "shared_clean": 6984,
+        "private_dirty": 32
+      }
+    }
+  },
+  "integrity_before": {
+    "tag": "before",
+    "time": "2026-12-19T10:58:11+0530",
+    "model.safetensors": {
+      "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "bytes": 1503300328,
+      "mode": "0o444"
+    },
+    "weights.bin": {
+      "sha256": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+      "bytes": 50331648,
+      "mode": "0o444"
+    }
+  },
+  "integrity_after": {
+    "tag": "after",
+    "time": "2026-12-19T12:03:52+0530",
+    "model.safetensors": {
+      "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "bytes": 1503300328,
+      "mode": "0o444"
+    },
+    "weights.bin": {
+      "sha256": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+      "bytes": 50331648,
+      "mode": "0o444"
+    }
+  }
+}

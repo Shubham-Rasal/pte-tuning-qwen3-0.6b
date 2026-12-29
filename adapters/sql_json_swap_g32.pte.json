@@ -1,0 +1,20 @@
+{
+  "file": "adapters/sql_json_swap_g32.pte",
+  "bytes": 3104,
+  "kib": 3.031,
+  "mode": "swap",
+  "num_entries": 384,
+  "layer_indices": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23
+  ],
+  "pages_per_layer": 1536,
+  "hidden_size": 1024,
+  "intermediate_size": 3072
+}

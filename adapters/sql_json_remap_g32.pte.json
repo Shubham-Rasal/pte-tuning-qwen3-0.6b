@@ -1,0 +1,20 @@
+{
+  "file": "adapters/sql_json_remap_g32.pte",
+  "bytes": 32768,
+  "kib": 32.0,
+  "mode": "remap",
+  "num_entries": 4092,
+  "layer_indices": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23
+  ],
+  "pages_per_layer": 1536,
+  "hidden_size": 1024,
+  "intermediate_size": 3072
+}

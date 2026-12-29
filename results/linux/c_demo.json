@@ -1,0 +1,37 @@
+{
+  "backing_file": "backing/weights.bin",
+  "backing_bytes": 6291456,
+  "shape": [3072, 1024],
+  "pages_per_layer": 1536,
+  "layer_slot": 0,
+  "omp_threads": 8,
+  "sha256_before": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+  "sha256_after": "667f8bf7aa775e91e4f072ec83b8d2c029e21a20f675155ac631475b907505b1",
+  "sha256_unchanged": true,
+  "adapter_a_remaps_in_layer": 192,
+  "adapter_b_remaps_in_layer": 192,
+  "setup_a_ms": 0.2824,
+  "setup_b_ms": 0.2642,
+  "hot_switch_ms": 0.3362,
+  "vmas_before": 25,
+  "vmas_after": 754,
+  "bitwise_mismatches_a": 0,
+  "bitwise_mismatches_b": 0,
+  "changed_rows_a_vs_base": 384,
+  "changed_rows_b_vs_base": 384,
+  "distinct_rows_a_vs_b": 688,
+  "gemv_median_ms": {
+    "base": 0.0384,
+    "mmu_adapter_a": 0.0345,
+    "copy_adapter_a": 0.0338,
+    "mmu_adapter_b": 0.0344,
+    "copy_adapter_b": 0.0348,
+    "overhead_a_pct": -9.988,
+    "overhead_b_pct": -10.423
+  },
+  "smaps_3proc_kb": {
+    "parent_3maps": {"rss": 20148, "pss": 4332, "shared_clean": 19836, "private_dirty": 36},
+    "child_a": {"rss": 7108, "pss": 1474, "shared_clean": 6984, "private_dirty": 32},
+    "child_b": {"rss": 7108, "pss": 1474, "shared_clean": 6984, "private_dirty": 32}
+  }
+}
